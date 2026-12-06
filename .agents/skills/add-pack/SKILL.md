@@ -1,11 +1,11 @@
 ---
 name: add-pack
-description: Safely find, download, validate, and install ITGMania or StepMania song packs from a pack description, source page, or archive URL. Use when the owner asks to add, download, install, unzip, import, or clean up a song pack in Thraximundar's library, including Google Drive preview links and large-file confirmation pages.
+description: Safely find, download, validate, and install ITGMania or StepMania song packs from a pack description, source page, or archive URL. Use when the owner asks to add, download, install, unzip, import, or clean up a song pack in this installation's library, including Google Drive preview links and large-file confirmation pages.
 ---
 
 # Add Pack
 
-Install song packs through ThraxOS without overwriting library content or trusting an unverified download.
+Install song packs through ITG_OS without overwriting library content or trusting an unverified download.
 
 ## Load context
 

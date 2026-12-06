@@ -10,7 +10,7 @@ The legacy app saves imported files to `%APPDATA%\StepManiaX\Animations\Pad1` or
 
 ## Presets and helper
 
-- `assets/blue-idle-pink-arrows.gif` is the approved dark-blue idle loop with pink moving highlights on the four arrow panels. `assets/all-blue-idle.gif` is the matching rollback preset. Each uses 24 frames at `23×24` and totals 1,580 ms in the GIF. The files contain LED values and timing only. The owner video remains local.
+- `assets/blue-idle-pink-arrows.gif` is a reusable dark-blue idle loop with pink moving highlights on the four arrow panels. `assets/all-blue-idle.gif` is the matching rollback preset. Each uses 24 frames at `23×24` and totals 1,580 ms in the GIF. The files contain LED values and timing only.
 - The small raster maps LEDs directly. In 25-LED mode, each panel uses a staggered grid in a 7×7 region with an 8-pixel panel stride. The 16-LED layout uses a 4×4 region and a 5-pixel stride. The bottom-left pixel is the hardware loop marker, separate from panel pixels. [Legacy LED mapping and timing source](https://github.com/steprevolution/stepmaniax-sdk/blob/2020-04-03-01/sdk/Windows/SMXPanelAnimation.cpp)
 
 ```powershell
@@ -25,7 +25,7 @@ python "$skill/scripts/smx_starburst.py" .tmp/starbursts.gif --preview .tmp/star
 
 The owner tested and approved a radial pulse after moving arrow highlights appeared as off-center blobs on the physical pad. The generator starts at the exact center LED of each 25-LED panel, expands through concentric rings, then fades at the outer LEDs. A dark-blue base stays visible throughout. Pink highlights distinguish Up, Down, Left, and Right, and the other five panels pulse blue. The generated device GIF and enlarged preview are separate files. Both use the same decoded 1,580 ms timeline, even if identical frames combine during GIF encoding.
 
-Pass `--base`, `--pulse`, and `--accent` as `'#RRGGBB'` to change the palette. Repeat `--accent-panel` for a different panel group, using names such as `up-left` or `center`. The default recreates the approved pattern without the source video or an existing GIF. For a new effect, check the preview for a distinct center, visible outward movement, and a clean fade into the next loop. The starburst generator never touches hardware or changes press feedback.
+Pass `--base`, `--pulse`, and `--accent` as `'#RRGGBB'` to change the palette. Repeat `--accent-panel` for a different panel group, using names such as `up-left` or `center`. The default creates the bundled example pattern without the source video or an existing GIF. For a new effect, check the preview for a distinct center, visible outward movement, and a clean fade into the next loop. The starburst generator never touches hardware or changes press feedback.
 
 ## Safety and verification
 

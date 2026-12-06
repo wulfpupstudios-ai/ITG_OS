@@ -15,9 +15,9 @@ Resolves one explicit static `#BACKGROUND`, assesses full-screen fit and quality
 - `Record-BackgroundLearning.ps1`: mandatory end-of-interaction retrospective ledger with enforced evidence for reusable skill changes.
 - `Install-ApprovedBackground.ps1`: expected-hash and closed-game guarded replacement, byte-exact fast path, format-correct normalization, verified sibling rollback, and structured proof.
 - `Complete-ApprovedBackgroundInstall.ps1`: one-command exact queue binding, guarded install, installed-proof transition, fingerprint refresh, and terminal validation after backup verification.
-- `references/background-conventions.md`, image editing capability, `thraxos`, and one distinct UTF-8 queue ledger per pack. The retained Misc ledger is `memory/background-upscale-queue.json`; the active DDR 4th Mix automation uses `memory/ddr-4th-mix-background-upscale-queue.json`.
+- `references/background-conventions.md`, image editing capability, `thraxos`, and one distinct UTF-8 queue ledger per pack. Copy the empty queue shape to a separate local file for each pack.
 
-Inputs are an approved pack/folder, its dedicated queue path, and a song simfile. Outputs are labeled Before/After previews and ledger transitions. The live scheduled scope is `DDR 4th Mix`; interactive callers may still operate another explicitly named pack with its own ledger. The display target remains the owner-confirmed windowed 1920 x 1080 16:9 setup.
+Inputs are an approved pack/folder, its dedicated queue path, and a song simfile. Outputs are labeled Before/After previews and ledger transitions. Verify showcase dimensions on this installation.
 
 ## Safety and behavior
 

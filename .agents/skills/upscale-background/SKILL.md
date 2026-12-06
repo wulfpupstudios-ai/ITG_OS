@@ -9,14 +9,15 @@ Load `thraxos` and follow its operating contract. Keep preview and installation 
 
 ## Resolve and assess
 
-1. Read required memory, inspect live state, and operate only in the explicitly supplied folder. The live scheduled scope is `C:\Games\ITGmania\Songs\DDR 4th Mix`; the completed `Misc. Collected` ledger remains preserved separately.
+1. Select the installed pack and a dedicated local queue file.
+
 2. Run `scripts/Inspect-Background.ps1 -Simfile <path>`. Across all `.sm`/`.ssc` files, require one consistent, explicit, contained `#BACKGROUND` static image; a missing or blank `#BACKGROUND` in any companion simfile fails automatic eligibility. Treat `#BGCHANGES:;` containing only whitespace as empty metadata.
 3. Exclude populated or malformed `BGCHANGES`, disagreement, video/unsupported extensions, traversal, undecodable content, and animation. Classify plausible `*-bg`/`background` images behind missing references or implicit `.dwi` content as `review-only`; never select, generate from, or install those candidates without a later owner-confirmed source-resolution workflow.
 4. Visually inspect the source. Process broken/tiny, aspect-mismatched, SD-or-smaller, and sub-HD tiers even when the source is otherwise clean. A clean near-16:9 image may be skipped solely for adequate runtime quality only in the `soft-review` tier (at least 1280 x 720); record the factual reason.
 
 ## Generate previews
 
-1. Stage outside the live song folder. Target opaque, static 1920 x 1080 output for the owner-confirmed windowed 16:9 setup.
+1. Stage outside the live song folder. Target opaque, static 1920 x 1080 output when the verified display target is 1920 × 1080.
 2. Default to faithful restoration: preserve subjects, characters, logos, text, composition, palette, and style. Prefer outpainting over stretching for aspect-ratio repair. Prefer deterministic scaling for sound 16:9 art that only lacks resolution.
 3. Make at most two faithful AI restoration attempts. After two genuine model failures, offer deterministic fallback only with approval. Do not return an attempt-exhausted fingerprint to `eligible`: keep it `pending` with `pendingAction=awaiting-fallback-approval` so scheduled selection can continue past it. Recoverable forwarding/staging errors do not consume an attempt.
 4. Always render `Before`, including failures, and every viable `After` (`After A`, `After B`, etc.). Run `scripts/Get-ImagePresentation.ps1 -Path <image>` and list each image's decoded dimensions and aspect ratio as both reduced `W:H` and decimal `W/H:1` (for example, `640 x 480 — 4:3 (1.3333:1)`). Generate each inline response block with `scripts/Format-BackgroundPreviewMarkdown.ps1 -Label <label> -Path <exact-file>` and use its `Markdown` value verbatim. The formatter emits a forward-slash, percent-encoded Windows inline destination plus a native-file link; never hand-write `![After](<C:\...>)`, because that path can remain clickable while its inline image shows a broken placeholder. If the client still fails to render, revalidate the exact file/hash, make a short-path byte-identical workspace display copy, verify its SHA-256 equals the exact candidate, and render that copy through the formatter or `view_image`; label its presentation separately and keep the exact staged file as the queue binding. Treat this as recoverable response-rendering failure, not a model attempt or queue transition. Bind each installable candidate to its exact file and SHA-256. When exactly one installable candidate is displayed, ask for `Install` and also accept its explicit label such as `Install A`; bare `install` resolves only to that sole task-local candidate. When several candidates are displayed, enumerate and require `Install A`, `Install B`, and so on; bare `install` is ambiguous and must not authorize a write.
@@ -25,7 +26,7 @@ Load `thraxos` and follow its operating contract. Keep preview and installation 
 
 ## Use the durable queue
 
-- Maintain `memory/background-upscale-queue.json` with `scripts/Update-BackgroundQueue.ps1`.
+- Maintain `out/background-upscale-queue.local.json` with `scripts/Update-BackgroundQueue.ps1`.
 - Use a distinct queue ledger for every pack. For any non-default pack, pass the exact `-PackPath` and `-QueuePath` to every update, learning, and completion helper call; never repurpose another pack's ledger.
 - Queue helpers must read and write the ledger explicitly as UTF-8 without a BOM and serialize every read/modify/write cycle with the per-queue cross-process mutex. Do not use Windows PowerShell's implicit `Get-Content` decoding or direct JSON edits; repeated rewrites can corrupt non-ASCII history, inflate the ledger, or lose a concurrent transition.
 - Refresh/select with `-Refresh -SelectNext`. Rank broken/tiny, aspect-mismatched, SD-or-smaller, sub-HD, then soft-review candidates; preserve never-attempted-before-returned and least-recently-attempted rotation within each tier. Stage at most one candidate per scheduled run. Pending and `review-only` records do not block or enter selection.

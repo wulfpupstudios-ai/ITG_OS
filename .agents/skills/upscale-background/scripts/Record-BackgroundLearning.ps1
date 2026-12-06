@@ -10,7 +10,7 @@ param(
 )
 $ErrorActionPreference='Stop'
 $repo=Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
-if(-not$QueuePath){$QueuePath=Join-Path $repo 'memory\background-upscale-queue.json'}
+if(-not$QueuePath){$QueuePath=Join-Path $repo 'out\background-upscale-queue.local.json'}
 if([string]::IsNullOrWhiteSpace($Summary)){throw 'Summary must be nonblank and evidence-based.'}
 if($Scope-eq'fingerprint'-and([string]::IsNullOrWhiteSpace($SongPath)-or[string]::IsNullOrWhiteSpace($Fingerprint))){throw 'Fingerprint learning requires SongPath and Fingerprint.'}
 if($Scope-eq'reusable'){

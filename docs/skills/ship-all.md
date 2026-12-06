@@ -28,7 +28,7 @@ Inputs are explicit owner authorization, the complete worktree, repository polic
 
 Inspect staged, unstaged, deleted, renamed, untracked, conflicted, submodule, and relevant ignored state. Refuse conflicts, secrets, sensitive attachments, generated data, junk, and unclear partial work. Never print secret values, force push, bypass hooks, reset, clean, discard work, or silently merge, rebase, cherry-pick, or move commits. From another branch, switch only when clean and no intended work can be stranded; otherwise stop for an explicit integration decision.
 
-For ThraxOS, preserve control-plane ownership: backup logic remains in `itgmania-backup`, generated data remains in `Thraximundar-Backup`, and live songs stay outside this repository. Skill and scheduled-task changes require matching guides and indexes.
+For ITG_OS, preserve control-plane ownership: backup logic remains in `itgmania-backup`, generated data remains in `this installation-Backup`, and live songs stay outside this repository. Skill and scheduled-task changes require matching guides and indexes.
 
 ## Host-specific values
 

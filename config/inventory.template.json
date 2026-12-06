@@ -1,0 +1,31 @@
+{
+  "formatVersion": 1,
+  "observedAt": null,
+  "machine": {
+    "windowsVersion": null,
+    "processor": null,
+    "itgmaniaVersion": null,
+    "installPath": null,
+    "userDataPath": null,
+    "game": null,
+    "theme": null,
+    "displayWidth": null,
+    "displayHeight": null,
+    "windowed": null,
+    "songsPerPlay": null
+  },
+  "library": {
+    "songRoots": [],
+    "missingRoots": [],
+    "packCount": 0,
+    "songCount": 0,
+    "chartCount": 0,
+    "packs": []
+  },
+  "playData": {
+    "evidenceKind": null,
+    "windowDays": 90,
+    "minimumClearsAtMeter": 2,
+    "profiles": []
+  }
+}

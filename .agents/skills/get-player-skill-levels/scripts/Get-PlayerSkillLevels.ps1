@@ -40,9 +40,12 @@ function Get-ChartsFromSimfile {
 }
 
 $repoRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..\..\..'))
-if (-not $MapPath) { $MapPath = Join-Path $repoRoot 'config\profile-common-name-map.json' }
+if (-not $MapPath) {
+    $MapPath = Join-Path $repoRoot 'config\local.profile-common-name-map.json'
+    if (-not (Test-Path -LiteralPath $MapPath)) { $MapPath = Join-Path $repoRoot 'config\profile-common-name-map.json' }
+}
 $map = Get-Content -LiteralPath $MapPath -Raw -Encoding UTF8 | ConvertFrom-Json
-if ($map.formatVersion -ne 1 -or -not $map.profiles) { throw 'Unsupported or empty profile common-name map.' }
+if ($map.formatVersion -ne 1 -or $null -eq $map.profiles) { throw 'Unsupported profile common-name map.' }
 
 $aliasToCommon = @{}
 $commonNames = [Collections.Generic.HashSet[string]]::new([StringComparer]::OrdinalIgnoreCase)

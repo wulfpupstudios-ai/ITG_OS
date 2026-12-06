@@ -6,7 +6,7 @@ param(
     [Parameter(Mandatory)][switch]$Approved,
     [Parameter(Mandatory)][switch]$BackupVerified,
     [Parameter(Mandatory)][string]$DecisionNote,
-    [string]$PackPath = 'C:\Games\ITGmania\Songs\Misc. Collected',
+    [Parameter(Mandatory)][string]$PackPath,
     [string]$QueuePath,
     [int]$Width = 1920,
     [int]$Height = 1080
@@ -18,7 +18,7 @@ if (-not $BackupVerified) { throw 'Explicit -BackupVerified is required after cu
 if ([string]::IsNullOrWhiteSpace($DecisionNote)) { throw 'DecisionNote must state what the owner approved.' }
 
 $repo = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
-if (-not $QueuePath) { $QueuePath = Join-Path $repo 'memory\background-upscale-queue.json' }
+if (-not $QueuePath) { $QueuePath = Join-Path $repo 'out\background-upscale-queue.local.json' }
 $queueFile = [IO.Path]::GetFullPath($QueuePath)
 $pack = (Resolve-Path -LiteralPath $PackPath).Path
 $songDirectory = [IO.Path]::GetFullPath((Join-Path $pack $SongPath)).TrimEnd('\')

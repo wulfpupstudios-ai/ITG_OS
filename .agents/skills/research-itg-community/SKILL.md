@@ -9,7 +9,7 @@ Investigate niche rhythm-game questions with broad discovery and claim-level evi
 
 ## Load the research contract
 
-1. In ThraxOS, read repository `AGENTS.md`, `memory/FACTS.md`, `memory/DECISIONS.md`, and `memory/PREFERENCES.md`.
+1. In ITG_OS, read repository `AGENTS.md`, `memory/FACTS.md`, `memory/DECISIONS.md`, and `memory/PREFERENCES.md`.
 2. Read [`references/evidence-rubric.md`](references/evidence-rubric.md) and [`references/output-format.md`](references/output-format.md) completely.
 3. Read [`references/query-patterns.md`](references/query-patterns.md) before broad or difficult searches.
 4. Read [`references/source-map.md`](references/source-map.md) when choosing communities or recovering historical material.
@@ -54,10 +54,10 @@ Do not infer community consensus from votes, search rank, one thread, repeated c
 - Evaluate claims individually; one source may be strong for one claim and weak for another.
 - Distinguish official fact, direct observation, firsthand report, community consensus, plausible inference, speculation, and unknown.
 - Explain conflicts through version, hardware, environment, skill level, play style, or date when evidence supports that explanation.
-- Keep advice scoped to the evidence. A Gen5 report does not automatically apply to Thraximundar's Gen4 stage; keyboard-chart opinions do not establish pad suitability.
+- Keep advice scoped to the evidence. A Gen5 report does not automatically apply to this installation's Gen4 stage; keyboard-chart opinions do not establish pad suitability.
 - State what was searched but not found when absence matters. Absence of a result is not proof that something never existed.
 
-## Respect ThraxOS boundaries
+## Respect ITG_OS boundaries
 
 - Research is read-only. Do not download packs, change configuration, restart software, adjust pad settings, or mutate live systems through this skill.
 - Never reproduce credentials, profile GUIDs, serial numbers, full USB instance IDs, cookies, private posts, or unnecessary personal and health data.
@@ -66,4 +66,4 @@ Do not infer community consensus from votes, search rank, one thread, repeated c
 
 ## Report
 
-Lead with the answer and confidence. Provide a compact claim-evidence table for substantive investigations, followed by disagreements, applicability to Thraximundar, limitations, and next steps. Cite direct public pages near the claims they support.
+Lead with the answer and confidence. Provide a compact claim-evidence table for substantive investigations, followed by disagreements, applicability to this installation, limitations, and next steps. Cite direct public pages near the claims they support.

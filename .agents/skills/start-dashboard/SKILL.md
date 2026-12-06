@@ -9,7 +9,7 @@ Launch the existing allowlisted Arcade Console. Do not duplicate the server, exp
 
 ## Workflow
 
-1. Read `AGENTS.md`, `memory/AGENTOS_INHERITANCE.md`, `memory/FACTS.md`, `memory/DECISIONS.md`, `memory/PREFERENCES.md`, `docs/runbooks/remote-access.md`, and `dashboard/README.md`.
+1. Read `AGENTS.md`, `memory/FACTS.md`, `memory/DECISIONS.md`, `memory/PREFERENCES.md`, `docs/runbooks/remote-access.md`, and `dashboard/README.md`.
 2. Run `scripts/Get-DashboardPreflight.ps1` for the intended mode, port, and LAN address.
 3. Confirm the owner explicitly wants a launch. Inspection never authorizes a launch, relaunch, or binding change.
 4. For local use, run `scripts/Start-Dashboard.ps1 -Mode Local -Port <port> -Approved`.

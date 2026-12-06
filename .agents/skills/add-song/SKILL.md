@@ -1,11 +1,11 @@
 ---
 name: add-song
-description: Resolve, download, validate, scan, and install one individual ITGMania or StepMania simfile into Thraximundar's Misc. Collected folder with automatic staging cleanup. Use when the owner asks to add, download, install, or import a single song or simfile rather than a complete song pack.
+description: Resolve, download, validate, scan, and install one individual ITGMania or StepMania simfile into this installation's the selected pack folder with automatic staging cleanup. Use when the owner asks to add, download, install, or import a single song or simfile rather than a complete song pack.
 ---
 
 # Add Song
 
-Install one publisher-sourced song into `C:\Games\ITGmania\Songs\Misc. Collected` without overwriting library content or leaving download/extraction debris.
+Install one publisher-sourced song into `C:\Games\ITGmania\Songs\<selected pack>` without overwriting library content or leaving download/extraction debris.
 
 ## Load context
 
@@ -18,7 +18,7 @@ Install one publisher-sourced song into `C:\Games\ITGmania\Songs\Misc. Collected
 - Resolve a description or source page to one unambiguous publisher-provided ZIP. Prefer Zenius-I-vanisher or another owner-approved catalog and follow its download link; do not substitute a search-result URL or unverified mirror.
 - Confirm the page identifies a pad chart and capture artist, title, chart difficulties, publisher, source page, and archive URL.
 - Treat an explicit request to add or install that named song as authorization for its download and installation. Ask if multiple plausible releases remain.
-- Use the default `Misc. Collected` destination unless the owner explicitly names another existing approved pack folder.
+- Use an existing pack folder selected for this installation.
 
 ## Install efficiently
 

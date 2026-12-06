@@ -13,7 +13,7 @@ Resolves a simfile banner, stages faithful 836 x 328 preview options, and routes
 - `scripts/Install-ApprovedBanner.ps1`: hash-binds and installs the approved preview; it refuses an open game or changed preview/source/simfile, preserves opaque 836 x 328 output, backs up any existing source/fallback, and reports `RollbackAction=RemoveCreatedTarget` when no original banner existed.
 - `scripts/Update-BannerQueue.ps1`: maintains the fingerprinted queue, reads and writes it explicitly as UTF-8 without a BOM, rejects missing/blank/ambiguous/inconsistent `#BANNER` declarations, selects consistently referenced source-less targets as `generationMode=generate-banner`, serializes cross-process updates, preserves history, proves created targets, and retains installed-content history across refreshes.
 - `scripts/Test-BannerInstallWorkflow.ps1`: disposable fully opaque RGBA fixture test for expected-hash refusal, rollback/hash evidence, opaque installed dimensions, unchanged simfile, and cross-process queue-lock waiting.
-- `references/banner-conventions.md`; image editing capability; `memory/banner-upscale-queue.json` for scheduled state.
+- `references/banner-conventions.md`; image editing capability; `out/banner-upscale-queue.local.json` for scheduled state.
 
 ## Safety
 

@@ -9,7 +9,7 @@ Search the canonical spreadsheet through the Google Sheets connector, then enric
 
 ## Load the search contract
 
-Read [`references/spreadsheet-schema.md`](references/spreadsheet-schema.md) completely before querying. In ThraxOS, also read `memory/PREFERENCES.md` and `docs/context/song-sources.md` for the owner's current taste and reporting rules.
+Read [`references/spreadsheet-schema.md`](references/spreadsheet-schema.md) completely before querying. In ITG_OS, also read `memory/PREFERENCES.md` and `docs/context/song-sources.md` for the owner's current taste and reporting rules.
 
 ## Query efficiently
 
@@ -21,7 +21,7 @@ Read [`references/spreadsheet-schema.md`](references/spreadsheet-schema.md) comp
    - Multi-year request: read only the named year tabs. Do not default to `INDEX` plus every year tab.
 4. Shortlist before enrichment. Fetch hyperlinks and notes with a cell-metadata read for only the finalist rows.
 5. Follow each finalist's `Information`, song-list, or publisher link only when genre, exact charts, archive size, or checksum is needed. Prefer original publisher material.
-6. For Thraximundar overlap checks, launch a child PowerShell with process-scoped bypass and array arguments, for example `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '<script>' -CandidatePack @('Pack A','Pack B') -CandidateSong @('Song A')"`. Never dump the full song library into chat.
+6. For this installation overlap checks, launch a child PowerShell with process-scoped bypass and array arguments, for example `powershell.exe -NoProfile -ExecutionPolicy Bypass -Command "& '<script>' -CandidatePack @('Pack A','Pack B') -CandidateSong @('Song A')"`. Never dump the full song library into chat.
 
 ## Interpret accurately
 
@@ -43,10 +43,9 @@ Rank with this order unless the user overrides it:
 5. No installed pack or likely song overlap.
 6. Complete metadata and trustworthy direct source.
 
-Exclude known taste conflicts rather than merely ranking them lower. A single matching song does not make an anime-focused or dubstep-focused pack suitable.
 
 ## Report evidence
 
 For each recommendation, report pack, stepartist/author, release date, song count, target and full difficulty ranges, singles/doubles style, content type, source/download link, installed overlap, and why it fits. Report archive size and checksum when the source provides them; otherwise say they are unavailable.
 
-Never download or install a pack unless the owner explicitly requests it. Hand installation work back to the ThraxOS song-pack runbook.
+Never download or install a pack unless the owner explicitly requests it. Hand installation work back to the ITG_OS song-pack runbook.

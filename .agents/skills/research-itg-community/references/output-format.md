@@ -22,9 +22,9 @@ Lead with a concise conclusion, then use this table:
 Follow with only the relevant sections:
 
 - **Disagreements:** Describe credible conflicting accounts and why they may differ.
-- **Thraximundar applicability:** Separate findings that directly apply from analogies or unknowns.
+- **this installation applicability:** Separate findings that directly apply from analogies or unknowns.
 - **Search limitations:** Note inaccessible material, missing primary sources, thin coverage, or uncertain dates.
-- **Recommended next step:** Suggest a safe read-only check, further research, or the appropriate ThraxOS workflow. Do not silently perform mutations.
+- **Recommended next step:** Suggest a safe read-only check, further research, or the appropriate ITG_OS workflow. Do not silently perform mutations.
 
 ## Citation rules
 

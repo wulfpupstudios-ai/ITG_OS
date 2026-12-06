@@ -1,11 +1,11 @@
 [CmdletBinding(SupportsShouldProcess)]
 param(
-    [Parameter()]
-    [string]$ProfileDisplayName = 'Kyle'
+    [Parameter(Mandatory)]
+    [string]$ProfileDisplayName
 )
 
 $ErrorActionPreference = 'Stop'
-$saveRoot = 'C:\Users\Player.NUCBOXG3_PLUS\AppData\Roaming\ITGmania\Save'
+$saveRoot = Join-Path $env:APPDATA 'ITGmania\Save'
 $profilesRoot = Join-Path $saveRoot 'LocalProfiles'
 $themePrefsPath = Join-Path $saveRoot 'ThemePrefs.ini'
 

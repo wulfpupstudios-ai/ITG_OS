@@ -1,4 +1,4 @@
 interface:
-  display_name: "ThraxOS"
-  short_description: "Operate and maintain Thraximundar safely"
+  display_name: "ITG_OS"
+  short_description: "Operate and maintain this installation safely"
   default_prompt: "Use $thraxos to inspect or manage this ITGMania machine safely."

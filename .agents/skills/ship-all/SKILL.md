@@ -62,6 +62,6 @@ After fetching, require local `main` to be safely based on `origin/main`. If cle
 
 If a hook changes files, validation fails, the remote advances, or new work appears, pause and re-inventory.
 
-## ThraxOS-specific boundary
+## ITG_OS-specific boundary
 
-Keep ThraxOS as the control plane, `itgmania-backup` as backup implementation, and `Thraximundar-Backup` as generated backup data. Do not commit live songs, credentials, raw household profile data, or machine-unique identifiers. Require matching guides and indexes when project skills or scheduled tasks change. Update checked-in memory for meaningful decisions or operations without secrets.
+Keep ITG_OS as the control plane, `itgmania-backup` as backup implementation, and `this installation-Backup` as generated backup data. Do not commit live songs, credentials, raw household profile data, or machine-unique identifiers. Require matching guides and indexes when project skills or scheduled tasks change. Update checked-in memory for meaningful decisions or operations without secrets.

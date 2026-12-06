@@ -178,25 +178,31 @@ function Get-SongIdentity([string]$SongDir, [string]$StepsType, [string]$Difficu
 }
 
 function Get-RecentPlaySessions {
-    $targets = [ordered]@{ Kyle='kyle'; Sam='sam'; Eliza='lizy' }; $guidToPerson = @{}
-    foreach ($profile in Get-ChildItem -LiteralPath (Join-Path $ItgUserDataRoot 'Save\LocalProfiles') -Directory -ErrorAction Stop) {
-        $statsPath = Join-Path $profile.FullName 'Stats.xml'; if (-not (Test-Path -LiteralPath $statsPath)) { continue }; [xml]$stats = Get-Content -Raw -LiteralPath $statsPath
-        $displayName = ([string]$stats.Stats.GeneralData.DisplayName).Trim().ToLowerInvariant()
-        foreach ($person in $targets.Keys) { if ($displayName -eq $targets[$person]) { $guidToPerson[[string]$stats.Stats.GeneralData.Guid] = $person } }
-    }
-    $playsByPerson = @{}; foreach ($person in $targets.Keys) { $playsByPerson[$person] = @() }
-    foreach ($file in Get-ChildItem -LiteralPath (Join-Path $ItgUserDataRoot 'Save\Upload') -Filter '*.xml' -File -ErrorAction Stop) {
-        try { [xml]$upload = Get-Content -Raw -LiteralPath $file.FullName; foreach ($entry in @($upload.Stats.RecentSongScores.HighScoreForASongAndSteps)) {
-            if (-not $entry) { continue }; $score=$entry.HighScore; $person=$guidToPerson[[string]$score.PlayerGuid]; if (-not $person) { continue }
-            $playedAt=[datetime]::ParseExact([string]$score.DateTime,'yyyy-MM-dd HH:mm:ss',[Globalization.CultureInfo]::InvariantCulture)
-            $playsByPerson[$person] += [pscustomobject]@{ playedAt=$playedAt; songDir=[string]$entry.Song.Dir; stepsType=[string]$entry.Steps.StepsType; difficulty=[string]$entry.Steps.Difficulty; percent=[double]$score.PercentDP; surviveSeconds=[double]$score.SurviveSeconds }
-        } } catch { continue }
-    }
-    $people=@(); foreach ($person in $targets.Keys) {
-        $groups=@(); $current=@(); foreach ($play in @($playsByPerson[$person] | Sort-Object playedAt)) { if ($current.Count -and ($play.playedAt-$current[-1].playedAt).TotalHours -gt 2) { $groups+=,@($current); $current=@() }; $current+=$play }; if ($current.Count) { $groups+=,@($current) }
+    $profileRoot = Join-Path $ItgUserDataRoot 'Save\LocalProfiles'
+    $people=@(foreach ($directory in Get-ChildItem -LiteralPath $profileRoot -Directory -ErrorAction SilentlyContinue) {
+        $statsPath = Join-Path $directory.FullName 'Stats.xml'
+        if (-not (Test-Path -LiteralPath $statsPath -PathType Leaf)) { continue }
+        try { [xml]$stats = Get-Content -Raw -LiteralPath $statsPath -Encoding UTF8 } catch { continue }
+        $person = $stats.SelectSingleNode('/Stats/GeneralData/DisplayName')
+        $label = if ($person -and $person.InnerText.Trim()) { $person.InnerText.Trim() } else { 'Unnamed profile' }
+        $plays = @(foreach ($score in $stats.SelectNodes('/Stats/SongScores/Song/Steps/HighScoreList/HighScore')) {
+            $date = [datetime]::MinValue
+            if (-not [datetime]::TryParseExact([string]$score.DateTime, 'yyyy-MM-dd HH:mm:ss', [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::None, [ref]$date)) { continue }
+            $steps = $score.ParentNode.ParentNode
+            $song = $steps.ParentNode
+            $percent = $score.SelectSingleNode('PercentDP')
+            $duration = $score.SelectSingleNode('SurviveSeconds')
+            [pscustomobject]@{
+                playedAt=$date; songDir=$song.GetAttribute('Dir')
+                stepsType=$steps.GetAttribute('StepsType'); difficulty=$steps.GetAttribute('Difficulty')
+                percent=if ($percent) { [double]$percent.InnerText } else { 0 }
+                surviveSeconds=if ($duration) { [double]$duration.InnerText } else { 0 }
+            }
+        })
+        $groups=@(); $current=@(); foreach ($play in @($plays | Sort-Object playedAt)) { if ($current.Count -and ($play.playedAt-$current[-1].playedAt).TotalHours -gt 2) { $groups+=,@($current); $current=@() }; $current+=$play }; if ($current.Count) { $groups+=,@($current) }
         $sessions=@($groups | Select-Object -Last 2 | ForEach-Object { $session=@($_); $start=$session[0].playedAt; $end=$session[-1].playedAt.AddSeconds($session[-1].surviveSeconds); $topSongs=@($session | Sort-Object @{Expression='percent';Descending=$true},playedAt | Select-Object -First 3 | ForEach-Object { $identity=Get-SongIdentity $_.songDir $_.stepsType $_.difficulty; [ordered]@{title=$identity.title;artist=$identity.artist;difficulty=$identity.difficulty;meter=$identity.meter;percent=[Math]::Round($_.percent*100,2)} }); [ordered]@{startedAt=$start.ToString('o');durationSeconds=[Math]::Max(0,[Math]::Round(($end-$start).TotalSeconds));songCount=$session.Count;topSongs=$topSongs} }); [array]::Reverse($sessions)
-        $people += [ordered]@{name=$person;sessions=$sessions}
-    }
+        [ordered]@{name=$label;sessions=$sessions}
+    })
     return [ordered]@{observedAt=(Get-Date).ToString('o');durationKind='wall-clock span from first recorded score start to final song end';sessionGapHours=2;people=$people}
 }
 
@@ -286,7 +292,6 @@ function Invoke-Capability($Capability, $Inputs, [string]$Source = 'manual') {
     $script = switch ($Capability.action) {
         'status' { Join-Path $RepoRoot '.agents\skills\thraxos\scripts\Get-ThraxStatus.ps1' }
         'backup-health' { Join-Path $RepoRoot '.agents\skills\thraxos\scripts\Test-BackupHealth.ps1' }
-        'inheritance-status' { Join-Path $RepoRoot '.agents\skills\thraxos\scripts\Get-AgentOSInheritanceStatus.ps1' }
         'player-levels' { Join-Path $RepoRoot '.agents\skills\get-player-skill-levels\scripts\Get-PlayerSkillLevels.ps1' }
         default { throw 'Capability action is not allowlisted.' }
     }
@@ -336,7 +341,6 @@ function Get-Automations {
         $rrule = if ($raw -match '(?m)^rrule\s*=\s*"([^"]+)"') { $Matches[1] } else { '' }
         $items += [ordered]@{ id=$file.Directory.Name; name=$name; scheduler='Codex'; status=$status; rrule=$rrule; schedule=(Convert-RRuleToSchedule $rrule); source='live configuration' }
     }
-    $items += [ordered]@{ id='ITGManiaBackup'; name='ITGMania Backup'; scheduler='Windows'; status='visibility degraded'; rrule='Daily at 03:00 Pacific (runner polls every minute)'; schedule='Daily at 03:00 Pacific; runner checks every minute'; source='documented schedule and backup logs' }
     return $items
 }
 
@@ -362,7 +366,7 @@ function Invoke-DueSchedules {
 $listener = [Net.HttpListener]::new()
 $listener.Prefixes.Add("http://$BindAddress`:$Port/")
 $listener.Start()
-Write-Host "ThraxOS Arcade Console: http://$BindAddress`:$Port/" -ForegroundColor Cyan
+Write-Host "ITG_OS Arcade Console: http://$BindAddress`:$Port/" -ForegroundColor Cyan
 Write-Host $(if ($AllowLan) { 'Private LAN mode with access token. Press Ctrl+C to stop.' } else { 'Localhost only. Press Ctrl+C to stop.' }) -ForegroundColor DarkGray
 
 try {

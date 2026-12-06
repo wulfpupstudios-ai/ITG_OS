@@ -9,7 +9,7 @@
 - Normalizer test: `.agents/skills/generate-background/scripts/Test-NormalizeGeneratedBackgroundPreview.ps1`
 - Research guidance: `.agents/skills/generate-background/references/release-art-research.md`
 
-Copy the complete directory when migrating. The skill is intentionally source-controlled with ThraxOS and contains no generated artwork, queue data, credentials, or machine-unique identifiers.
+Copy the complete directory when migrating. The skill is intentionally source-controlled with ITG_OS and contains no generated artwork, queue data, credentials, or machine-unique identifiers.
 
 ## Triggers and ownership
 
@@ -25,7 +25,7 @@ The skill owns reference verification, original 16:9 generation direction, deter
 - Web or browser access for one focused image discovery query and release-page verification.
 - A task-owned staging path outside `C:\Games\ITGmania\Songs`.
 
-The current Thraximundar target is an opaque, single-frame 1920 x 1080 PNG at 16:9. Raw model output remains preserved; the normalizer writes a distinct staged file, refuses live-Songs destinations, rejects material aspect mismatch, and verifies exact dimensions and opacity.
+The current this installation target is an opaque, single-frame 1920 x 1080 PNG at 16:9. Raw model output remains preserved; the normalizer writes a distinct staged file, refuses live-Songs destinations, rejects material aspect mismatch, and verifies exact dimensions and opacity.
 
 ## Safety boundary
 

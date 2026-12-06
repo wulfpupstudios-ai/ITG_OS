@@ -1,12 +1,8 @@
-# ThraxOS memory
+# Project memory
 
-This directory is the reviewable, checked-in memory system. It complements Codex's optional local generated memories; it is the authoritative source for facts and rules that must survive across sessions and machines.
+- [Facts](FACTS.md) records observed installation facts.
+- [Decisions](DECISIONS.md) records repository and workflow choices.
+- [Preferences](PREFERENCES.md) records owner-confirmed operating preferences.
+- [Operations log](OPERATIONS_LOG.md), [open questions](OPEN-QUESTIONS.md), and [resolved questions](RESOLVED-QUESTIONS.md) start with clean records.
 
-- `FACTS.md`: stable observed or owner-confirmed facts.
-- `PREFERENCES.md`: owner and household preferences relevant to operation.
-- `DECISIONS.md`: architectural and operational decisions with rationale.
-- `OPEN-QUESTIONS.md`: unresolved owner choices.
-- `RESOLVED-QUESTIONS.md`: dated answers retained for provenance.
-- `OPERATIONS_LOG.md`: concise record of significant actions and verified outcomes.
-
-Every entry must include a date and evidence type: **owner-confirmed**, **observed**, or **inferred**. Never store secrets, profile GUIDs, serial numbers, or bulky raw output.
+The JSON queues are empty shapes for banner and background workflows. Copy a queue to `out/` before populating it. Keep generated library and household data in the local inventory.

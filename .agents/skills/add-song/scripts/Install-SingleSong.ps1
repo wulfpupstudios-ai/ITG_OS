@@ -4,7 +4,7 @@ param(
     [string] $SourcePage,
     [Parameter(Mandatory)] [string] $ExpectedArtist,
     [Parameter(Mandatory)] [string] $ExpectedTitle,
-    [string] $SongRoot = 'C:\Games\ITGmania\Songs\Misc. Collected',
+    [Parameter(Mandatory)][string] $SongRoot,
     [switch] $Install
 )
 

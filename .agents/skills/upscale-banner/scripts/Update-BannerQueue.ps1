@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [string]$PackPath = 'C:\Games\ITGmania\Songs\Misc. Collected',
+    [Parameter(Mandatory)][string]$PackPath,
     [string]$QueuePath,
     [switch]$Refresh,
     [switch]$SelectNext,
@@ -17,7 +17,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $repositoryRoot = Split-Path -Parent (Split-Path -Parent (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)))
-if (-not $QueuePath) { $QueuePath = Join-Path $repositoryRoot 'memory\banner-upscale-queue.json' }
+if (-not $QueuePath) { $QueuePath = Join-Path $repositoryRoot 'out\banner-upscale-queue.local.json' }
 $targetWidth = 836
 $targetHeight = 328
 $validStatuses = @('eligible', 'ineligible', 'pending', 'installed', 'denied', 'skipped')
@@ -232,7 +232,7 @@ $existing = $null
 if (Test-Path -LiteralPath $queueFile -PathType Leaf) {
     $existing = [IO.File]::ReadAllText($queueFile, [Text.UTF8Encoding]::new($false)) | ConvertFrom-Json
 }
-if (-not $existing) { $existing = [pscustomobject]@{ schemaVersion = 1; packPath = 'C:\Games\ITGmania\Songs\Misc. Collected'; generatedAt = $null; songs = @() } }
+if (-not $existing) { $existing = [pscustomobject]@{ schemaVersion = 1; packPath = $PackPath; generatedAt = $null; songs = @() } }
 
 if ($Refresh) {
     $now = (Get-Date).ToUniversalTime().ToString('o')
@@ -267,7 +267,7 @@ if ($Refresh) {
     }
     if (@($existing.songs).Count -ne $songs.Count) { $changed = $true }
     if ($changed) {
-        $document = [ordered]@{ schemaVersion = 1; packPath = 'C:\Games\ITGmania\Songs\Misc. Collected'; generatedAt = $now; songs = $songs }
+        $document = [ordered]@{ schemaVersion = 1; packPath = $PackPath; generatedAt = $now; songs = $songs }
         $parent = Split-Path -Parent $queueFile
         if (-not (Test-Path -LiteralPath $parent)) { throw "Queue parent does not exist: $parent" }
         Write-QueueDocument $document $queueFile

@@ -13,7 +13,7 @@ The skill owns research routing, reference staging, scratch-generation prompting
 ## Dependencies and files
 
 - `thraxos`, `upscale-banner`, built-in `imagegen`, and browser control for requested Google Images research.
-- `memory/banner-upscale-queue.json` and the scripts under `.agents/skills/upscale-banner/scripts/`.
+- `out/banner-upscale-queue.local.json` and the scripts under `.agents/skills/upscale-banner/scripts/`.
 - `references/release-art-research.md` for source priority, release verification, and prompt evidence.
 - Task-local staging outside the live song folder for downloaded references, preserved raw generations, and normalized candidates.
 
@@ -33,7 +33,6 @@ Inputs are an exact song folder or simfile, its current fingerprint, canonical s
 ## Reproduce and verify
 
 1. Copy the complete `.agents/skills/generate-banner/` directory and migrate `thraxos` plus `upscale-banner` first.
-2. Adapt the approved song root and queue location; 836 x 328 (209:82, approximately 2.5488:1) is the current Thraximundar convention and must be re-observed on another host.
 3. Run a research fixture whose Google Images result points to a Discogs or official release page. Verify exact artist/title relationship, edition details, one task-staged reference hash, and no live write.
 4. Run a scratch-generation fixture with title, artist, featuring credit, and remix/version metadata. Require all canonical text exactly once and no unrelated copy after opaque 836 x 328 normalization.
 5. Exercise an unviable first result and one corrected retry. Confirm the third-call prohibition and atomic `generation-failed` return with retained attempt history.

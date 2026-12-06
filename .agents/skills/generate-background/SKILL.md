@@ -19,7 +19,7 @@ Load `thraxos`, `upscale-background`, and the built-in `imagegen` skill. Follow 
 ## Resolve exact identity and live state
 
 1. Follow the `thraxos` start-of-task checks. Read the exact simfile and inspect current live state rather than relying on folder names or old queue data.
-2. Use the `upscale-background` resolver and `.agents/skills/upscale-background/scripts/Update-BackgroundQueue.ps1` for all background-ledger reads and transitions. Never edit `memory/background-upscale-queue.json` directly.
+2. Use the `upscale-background` resolver and `.agents/skills/upscale-background/scripts/Update-BackgroundQueue.ps1` for all background-ledger reads and transitions. Never edit `the local background queue file` directly.
 3. Require one unambiguous contained static `#BACKGROUND` reference. Treat whitespace-only `#BGCHANGES:;` as empty. Stop on populated or malformed BGCHANGES, traversal, conflicting references, video, GIF/animation, undecodable content, or an unconfirmed implicit/fallback image.
 4. Read canonical nonblank `#ARTIST`, `#TITLE`, optional `#SUBTITLE`, transliterations, genre, and credit from the exact simfile. Do not infer missing metadata from artwork or directory names.
 5. Inspect the existing background visually and record its decoded dimensions, reduced aspect ratio, decimal ratio, SHA-256, and the exact simfile hashes before generating.

@@ -14,7 +14,7 @@ Use this as a routing map, not a whitelist or a claim that every source is curre
 | Reputation or consensus | Multiple threads across time and communities | Concrete examples, direct artifacts, counterexamples |
 | GrooveStats behavior | Official GrooveStats material and integration code | Version-matched tournament or player reports |
 
-## ThraxOS-approved pack discovery context
+## ITG_OS-approved pack discovery context
 
 Read `docs/context/song-sources.md` for the current owner-approved structured pack sources and required recommendation metadata. Use `$itg-packs-search` for the live release spreadsheet. Community research supplements those sources; it does not replace archive validation or installation controls.
 
